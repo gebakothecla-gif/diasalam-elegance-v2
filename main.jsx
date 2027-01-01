@@ -6,7 +6,12 @@ import hero from './hero.jpg';
 import coffret from './coffret.jpg';
 
 // Clé publique : les données sont protégées par les règles RLS de Supabase.
-const db=createClient('https://zrmcidytsdldfxymgjuk.supabase.co','sb_publishable_nLI_GdU84Nd5wBFm30bzqw_uoAQDvKX');
+const db=createClient('https://zrmcidytsdldfxymgjuk.supabase.co','sb_publishable_nLI_GdU84Nd5wBFm30bzqw_uoAQDvKX',{
+ // Un onglet figé peut garder le verrou de session et bloquer tout le site : on s'en passe.
+ auth:{lock:async(nom,delai,action)=>action()},
+ // Aucune requête ne reste en attente indéfiniment.
+ global:{fetch:(url,options={})=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);options.signal?.addEventListener('abort',()=>c.abort());return fetch(url,{...options,signal:c.signal}).finally(()=>clearTimeout(t))}}
+});
 const WA='243845474792';
 const prix=n=>Number(n).toLocaleString('fr-FR')+' $';
 const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
@@ -165,7 +170,7 @@ function Compte(){
   if(error)setMsg(neuf?'Inscription impossible. Vérifiez l’e-mail et utilisez au moins 8 caractères, ou écrivez-nous sur WhatsApp.':'E-mail ou mot de passe incorrect.');
   else if(neuf&&!data.session)setMsg('Consultez votre e-mail pour confirmer l’inscription.')};
  const champ=(k,l,t,extra)=><input type={t} required placeholder={l} value={f[k]} onChange={e=>setF({...f,[k]:e.target.value})} {...extra}/>;
- if(user===undefined)return <p>Chargement…</p>;
+ if(user===undefined)return <><p>Chargement…</p><button onClick={()=>location.reload()}>Réessayer</button><button onClick={()=>setUser(null)}>Afficher la connexion</button></>;
  if(user)return <><h2>Mon compte</h2><p>{user.user_metadata?.name} · {user.email}</p>{user.app_metadata?.role==='admin'&&<a className="btn" href="#admin">Administration</a>}<button onClick={()=>db.auth.signOut()}>Se déconnecter</button>
   <h3>Mes commandes</h3>{!orders.length&&<p>Aucune commande passée avec ce compte.</p>}{orders.map(o=><div className="row" key={o.id}><span><b>N° {o.id.slice(0,8)}</b>, {new Date(o.created_at).toLocaleDateString('fr-FR')}<br/>{o.order_items.map(i=>i.quantity+' × '+(i.products?.name||'Article retiré')).join(', ')}<br/>{ETATS[o.status]}</span><b>{prix(o.total)}</b></div>)}</>;
  return <form onSubmit={envoyer}><h2>{neuf?'Créer un compte':'Connexion'}</h2>{neuf&&champ('name','Nom complet','text',{autoComplete:'name'})}{champ('email','E-mail','email',{autoComplete:'email'})}{champ('password','Mot de passe','password',{minLength:neuf?8:undefined,autoComplete:neuf?'new-password':'current-password'})}
