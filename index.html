@@ -1,0 +1,15 @@
+<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DiaSalam Élégance — Bijoux et accessoires à Kisangani</title><meta name="description" content="Bijoux, sacs, montres, parfums et accessoires. Livraison à Kisangani, commandes partout en RDC."><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Jost:wght@300;400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"></head><body>
+<div id="root"><div style="font-family:sans-serif;text-align:center;padding:64px 20px;color:#1f1f1d">
+<h1 style="font-family:serif">DiaSalam Élégance</h1>
+<p id="etat" role="status">Chargement de la boutique…</p>
+<div id="aide" style="display:none"><p><button onclick="location.reload()" style="padding:12px 24px">Réessayer</button></p><p><a href="https://wa.me/243845474792">Commander sur WhatsApp</a></p></div>
+<noscript><p>Activez JavaScript pour voir la boutique, ou <a href="https://wa.me/243845474792">écrivez-nous sur WhatsApp</a>.</p></noscript>
+</div></div>
+<script>
+(function(){
+ function aide(t){var e=document.getElementById('etat');if(!e)return;e.textContent=t;document.getElementById('aide').style.display='block'}
+ window.addEventListener('error',function(e){if(e.target&&e.target.tagName==='LINK'&&e.target.href.indexOf('fonts.g')>-1)return;aide('La boutique n’a pas pu se charger. Vérifiez votre connexion et réessayez.')},true);
+ setTimeout(function(){aide('Le chargement est long. Patientez, ou réessayez. Mettez aussi votre navigateur à jour.')},12000);
+})();
+</script>
+<script type="module" src="./main.jsx"></script></body></html>
